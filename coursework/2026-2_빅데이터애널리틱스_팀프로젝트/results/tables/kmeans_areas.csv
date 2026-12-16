@@ -1,0 +1,10 @@
+﻿영역,건수,비중 (%),대표 단어,구별 단어
+광원·도파관 광학,726,17.8,"light, optic, waveguid, eye, display, beam","scanner, redirect, splitter, waveguid, wavelength"
+사용자 상호작용·가상 환경,668,16.3,"user, object, environ, content, display, comput","item, social, context, gestur, interact"
+픽셀·센서 회로와 신호 처리,664,16.2,"data, pixel, signal, frame, sensor, display","soc, quantiz, analog, bit, sampl"
+기구·웨어러블 하드웨어,605,14.8,"electrod, display, element, surfac, antenna, electr","strap, connector, spring, magnet, member"
+반도체·광학 소재 공정,533,13.0,"layer, substrat, materi, led, semiconductor, polym","dope, etch, monom, oxid, epitaxi"
+카메라·3D 재구성,374,9.1,"imag, camera, captur, display, depth, object","imag, depth, viewpoint, camera, captur"
+오디오·공간 음향,199,4.9,"audio, sound, signal, acoust, user, ear","audio, sound, canal, ear, acoust"
+렌즈·광학 조립,182,4.4,"len, optic, assembl, element, display, imag","len, lens, assembl, liquid, axi"
+무선 통신,139,3.4,"wireless, commun, processor, network, data, link","wlan, traffic, wireless, wake, transceiv"

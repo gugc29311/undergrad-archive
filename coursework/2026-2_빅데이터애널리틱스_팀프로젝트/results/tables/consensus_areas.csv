@@ -1,0 +1,9 @@
+﻿영역,건수,평균 합의 정도,경계 특허 (%),구별 단어
+사용자 상호작용·가상 환경,710,0.722,7.2,"item, social, gestur, context, interact, action"
+도파관·광원 광학,671,0.808,3.0,"scanner, redirect, lightguid, waveguid, replic, beam"
+기구·웨어러블 하드웨어,601,0.712,6.8,"strap, connector, batteri, chamber, magnet, member"
+카메라·디스플레이 영상 처리,574,0.558,24.4,"pixel, textur, resolut, color, row, reconstruct"
+반도체·광학 소재와 제조 공정,532,0.652,7.7,"monom, etch, oxid, dope, epitaxi, polym"
+무선 통신·컴퓨팅 시스템,371,0.707,3.5,"wlan, traffic, packet, schedul, transceiv, wake"
+오디오·생체신호 센싱,333,0.651,9.9,"canal, ear, audio, sound, acoust, microphon"
+렌즈·광학 소자,298,0.702,4.4,"varifoc, len, optic, focu, lens, assembl"
