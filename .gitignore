@@ -21,3 +21,6 @@ desktop.ini
 
 # Office 임시 파일
 ~$*
+
+# 대용량 데이터 (WM-811K 원본 등)
+*.pkl
