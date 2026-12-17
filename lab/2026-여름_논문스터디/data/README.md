@@ -6,7 +6,7 @@ UCI Machine Learning Repository의 SECOM 데이터셋(McCann & Johnston, 2008)�
 
 - 행 1,567개 = wafer 1개
 - `Time`: 측정 시각 (분석에는 쓰지 않음)
-- `0` ~ `589`: 반도체 공정 센서 590개 (이름 없이 번호만 공개됨)
+- `0` \~ `589`: 반도체 공정 센서 590개 (이름 없이 번호만 공개됨)
 - `Pass/Fail`: −1 = Pass(1,463개), 1 = Fail(104개)
 
 출처: https://archive.ics.uci.edu/dataset/179/secom (CC BY 4.0)

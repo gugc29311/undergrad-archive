@@ -63,7 +63,7 @@ CNN 대신 사람이 이해할 수 있는 **hand-craft 피처**와 트리 기반
 | 그룹 | 피처 | 비고 |
 |---|---|---|
 | 구역별 밀도 | density_inner / mid / outer | 가이드라인 |
-| 반경 분포 | radial_0 ~ radial_4 | 가이드라인 |
+| 반경 분포 | radial_0 \~ radial_4 | 가이드라인 |
 | 클러스터 수 | num_clusters | 가이드라인 |
 | 대칭 지수 | sym_horizontal / sym_vertical | 가이드라인 |
 | ~~전체 불량률~~ | ~~defect_ratio~~ | **제거**: 형태 대신 불량 양에 의존해 Loc을 Scratch로 오분류 |
@@ -161,5 +161,5 @@ Colab에서는 Drive를 마운트한 뒤 `python main.py /content/drive/MyDrive/
 | S1 | 불균형 처리 방식 비교: 처리 없음 / `class_weight='balanced'` / Custom SMOTE |
 | S2 | 'none' 웨이퍼의 불량 밀도 분포 (density_threshold 근거) |
 | S3 | 노이즈 제거 방식 비교: 없음 / 3×3 중앙값 / 크기 기반(방향 1) / 밀도 적응형(방향 2) / 고립도 기반(방향 3) |
-| S4 | density_threshold 0.20~0.50 탐색 |
+| S4 | density_threshold 0.20\~0.50 탐색 |
 | S5 | RF MDI와 XGBoost Permutation 중요도 비교 |

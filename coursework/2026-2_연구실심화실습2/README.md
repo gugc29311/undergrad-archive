@@ -21,11 +21,11 @@ PCA와 Kernel PCA의 원리를 직접 만든 작은 Numerical Example로 하나�
 | 12 | Kernel PCA Numerical Example | 9주차 두 원 데이터, (x'y)² 커널 | KPCA PC2가 A = +1.061, B = −1.061로 완전 분리 |
 | 13 | Kernel과 Parameter의 영향 | RBF γ = 0.1, 0.5, 2.0 vs poly | γ가 커질수록 분리 악화, 커널 선택이 더 중요 |
 | 14 | PCA와 Kernel PCA 비교 | 두 원 데이터 | 다섯 관점 비교 후 KPCA(2차 다항) 선택 |
-| 15 | 실제 고차원 데이터 적용 | SECOM 불량 탐지 | PCA·KPCA 모두 AUC 0.53~0.57, PCA 선택 |
+| 15 | 실제 고차원 데이터 적용 | SECOM 불량 탐지 | PCA·KPCA 모두 AUC 0.53\~0.57, PCA 선택 |
 
 (8주차는 중간 미팅으로 실습일지가 없다.)
 
-## 1. PCA의 원리 (3~7주차)
+## 1. PCA의 원리 (3\~7주차)
 
 한 데이터로 PCA의 전 과정을 단계별로 따라갔다.
 
@@ -47,7 +47,7 @@ PCA와 Kernel PCA의 원리를 직접 만든 작은 Numerical Example로 하나�
 
 ![SECOM 누적 설명 분산](results/figures/week07_secom_cumulative_evr.png)
 
-## 2. PCA의 한계와 Kernel (9~10주차)
+## 2. PCA의 한계와 Kernel (9\~10주차)
 
 반지름 1인 원(Class A)과 반지름 2인 원(Class B) 위의 점 4개씩을 만들었다.
 
@@ -57,7 +57,7 @@ PCA와 Kernel PCA의 원리를 직접 만든 작은 Numerical Example로 하나�
 
 ![선형 vs 원형 데이터](results/figures/week09_linear_vs_circular.png)
 
-## 3. Kernel PCA (11~14주차)
+## 3. Kernel PCA (11\~14주차)
 
 - **11주차:** 점 3개와 선형 커널로 Kernel Matrix K와 중심화된 K̃ = K − 1ₙK − K1ₙ + 1ₙK1ₙ를 손으로 계산했다. 선형 커널이면 K̃의 고유분해가 일반 PCA와 같은 사영을 준다.
 - **12주차:** 9주차 데이터에 (x'y)² 커널을 쓰면 KPCA PC2에서 A는 모두 +1.061, B는 모두 −1.061이다. 특징 공간 좌표 (x₁², √2x₁x₂, x₂²)에서 반지름 제곱이 선형 결합 x₁² + x₂²가 되기 때문이고, 손계산 값과도 일치한다.

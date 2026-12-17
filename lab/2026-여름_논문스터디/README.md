@@ -8,24 +8,26 @@
 
 **정리**
 - 토이 예제에서 Modified MeanDiff는 강한 신호 4개 중 3개를 골랐다. 원래 MeanDiff가 7위로 둔 X103을 1위로 올렸다.
-- EM·SMOTE를 빼면 accuracy는 0.86~0.90으로 높지만 Fail을 5개 중 0~1개만 잡는다 (accuracy paradox).
+- EM·SMOTE를 빼면 accuracy는 0.86\~0.90으로 높지만 Fail을 5개 중 0\~1개만 잡는다 (accuracy paradox).
 - 결측률 80%에서 accuracy는 20%일 때와 비슷하지만, 선택되는 feature의 일치도(Jaccard)는 1.00 → 0.33으로 떨어진다.
 - 논문은 train/test를 나누기 **전에** 전체 데이터로 SMOTE와 feature 선택을 했다. 분할을 먼저 하면 precision이 0.6대 → 0.1대로 떨어진다.
-- SECOM 전체에서 누수 없이 돌리면 SVM F-measure는 0.231로, 논문이 보고한 0.88~0.91에 크게 못 미친다.
+- SECOM 전체에서 누수 없이 돌리면 SVM F-measure는 0.231로, 논문이 보고한 0.88\~0.91에 크게 못 미친다.
 
 ## 1. 논문이 푸는 문제
 
 wafer 한 장은 수백 개 공정 단계를 거친다. 그중 수율과 관련이 큰 **핵심 공정 단계**를 데이터로 찾고 싶은데, 실제 공정 데이터에는 기존 feature selection이 가정하지 않은 세 가지 문제가 있다.
 
-| 문제 | 내용 | SECOM에서 |
+| 문제 | 원인 | SECOM에서 |
 |---|---|---|
-| ① 높은 결측률 | 측정 장비 용량이 부족해 일부 wafer만 측정한다 | 전체 4.54%, 센서 538/590개에 결측, 최대 91% |
-| ② 무작위 측정 | 공정마다 측정하는 wafer가 달라 여러 값을 함께 가진 wafer가 드물다 | 5개 공정에서 20%씩만 측정하면 다섯 값을 모두 가진 wafer는 0.2⁵ = 0.032% |
-| ③ 불균형 | 안정된 공정일수록 Fail wafer가 적다 | Pass 1,463 : Fail 104 (14 : 1). 모두 Pass로 예측해도 accuracy 93.4% |
+| ①&nbsp;높은&nbsp;결측률 | 장비 용량이 부족해 일부 wafer만 측정 | 전체 4.54%, 센서 538/590개에 결측, 최대 91% |
+| ②&nbsp;무작위&nbsp;측정 | 공정마다 측정하는 wafer가 다름 | 5개 공정을 20%씩만 측정하면 모두 측정된 wafer는 0.2⁵ = 0.032% |
+| ③&nbsp;불균형 | 안정된 공정일수록 Fail이 적음 | Pass 1,463 : Fail 104 (14 : 1) |
 
-| 기존 접근 | 반도체 공정 | 결측 처리 | 불균형 처리 |
+불균형 때문에 모두 Pass로 예측해도 accuracy가 93.4%다.
+
+| 기존 접근 | 반도체&nbsp;공정 | 결측&nbsp;처리 | 불균형&nbsp;처리 |
 |---|---|---|---|
-| 일반 제조 feature selection (PCA·회귀계수, k-fold 래퍼, Mapper) | 일부 | X | X |
+| 일반 제조 feature selection (PCA·회귀계수, 래퍼 등) | 일부 | X | X |
 | Virtual Metrology (센서로 측정값 예측) | O | O | X |
 | **이 논문** | O | O | O |
 
@@ -43,7 +45,7 @@ Step 5 검증         선택한 센서로 DT·LR·k-NN·SVM 학습, 25% holdout,
 
 **순서의 이유:** SMOTE는 표본 사이를 보간하므로 결측을 먼저 채워야 한다. T_j는 불균형 상태에서 Fail 쪽 분산 추정이 불안정하므로 균형을 맞춘 뒤 계산한다.
 
-**Modified MeanDiff.** 원래 MeanDiff(Kerdprasop & Kerdprasop, 2011)는 Pass·Fail 평균 차이만 본다. 센서마다 단위가 달라(0.001 단위 ~ 수천 단위) 값이 큰 센서가 무조건 유리하다. 논문은 이를 Welch t-통계량으로 바꿔 단위에 영향받지 않게 했다.
+**Modified MeanDiff.** 원래 MeanDiff(Kerdprasop & Kerdprasop, 2011)는 Pass·Fail 평균 차이만 본다. 센서마다 단위가 달라(0.001 단위 \~ 수천 단위) 값이 큰 센서가 무조건 유리하다. 논문은 이를 Welch t-통계량으로 바꿔 단위에 영향받지 않게 했다.
 
 $$T_j = \frac{|\bar{x}_{\text{Fail},j} - \bar{x}_{\text{Pass},j}|}{\sqrt{s^2_{\text{Fail},j}/n_{\text{Fail}} + s^2_{\text{Pass},j}/n_{\text{Pass}}}}$$
 
@@ -125,7 +127,7 @@ accuracy가 높을수록 오히려 Fail을 못 잡는다. 또 EM 없이 고른 �
 
 ![누수 비교](results/figures/03_leakage_toy.png)
 
-accuracy 차이는 0.01~0.13에 그치지만 precision·F-measure는 0.6대에서 0.1대로 떨어진다. 실제 비율의 test(Pass 45 : Fail 5)에서는 Pass 오탐이 Fail 탐지보다 많기 때문이다. 선택된 3개 중 강한 신호 수도 평균 2.83개 → 2.40개로 줄어, 논문 순서가 선택 결과까지 낙관적으로 만든다.
+accuracy 차이는 0.01\~0.13에 그치지만 precision·F-measure는 0.6대에서 0.1대로 떨어진다. 실제 비율의 test(Pass 45 : Fail 5)에서는 Pass 오탐이 Fail 탐지보다 많기 때문이다. 선택된 3개 중 강한 신호 수도 평균 2.83개 → 2.40개로 줄어, 논문 순서가 선택 결과까지 낙관적으로 만든다.
 
 **SECOM 전체** (`04_secom_full_conditions.py`): 590개 센서 전체에서 처음 한 번만 분할(test 392개, Fail 26)하고, 단계를 하나씩 더하며 비교했다. 모든 단계는 train으로만 학습한다.
 
@@ -144,7 +146,7 @@ F-measure 기준. 결측 대체는 다른 센서로 회귀해 반복 추정하�
 - **accuracy paradox:** 조건 3의 SVM은 accuracy 0.934로 가장 높지만 Fail을 하나도 잡지 못한다. 전부 Pass로 예측했을 때와 같은 정확도다.
 - **SMOTE가 늘 도움이 되지는 않는다:** SMOTE만 더하면 k-NN accuracy가 0.936 → 0.311로 무너지고 DT의 F도 0.295 → 0.135로 떨어진다. 474차원에서 합성 Fail이 넓게 퍼지기 때문이다.
 - **feature 선택이 거리·마진 기반 모델을 살린다:** 47개로 줄이면 k-NN(0.123 → 0.210)과 SVM(0.062 → 0.231)의 F가 크게 오른다. 고차원에 가장 취약한 모델들이다.
-- **논문 수치와의 차이:** 논문은 결측률 20~80%에서 SVM F-measure를 0.88~0.91로 보고했지만, 누수 없는 순서로는 원래 결측(4.5%)에서도 0.231이다. 논문 수치의 상당 부분은 분할 전 SMOTE·선택에 의한 과대추정으로 보인다.
+- **논문 수치와의 차이:** 논문은 결측률 20\~80%에서 SVM F-measure를 0.88\~0.91로 보고했지만, 누수 없는 순서로는 원래 결측(4.5%)에서도 0.231이다. 논문 수치의 상당 부분은 분할 전 SMOTE·선택에 의한 과대추정으로 보인다.
 
 ## 5. 논문의 추가 한계
 
