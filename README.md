@@ -1,6 +1,6 @@
 # undergrad-archive
 
-학부 과제, 팀프로젝트, 연구실, 공모전 기록.
+학부 과제, 팀프로젝트, 연구실, 비교과 활동 기록.
 
 ## 과제 · 팀프로젝트 (`coursework/`)
 
@@ -20,6 +20,11 @@
 | 2026-2 | 논문 스터디 | [Generalized Sliced-Wasserstein 거리](lab/논문스터디/2026-2_GSW) | 비선형 사영으로 SW 거리를 일반화한 GSW·max-GSW(Kolouri et al., 2019)를 구현해 재현하고, 논문 텍스트와 저자 코드의 차이에서 결과가 뒤집히는 원인 추적 | Python, PyTorch, POT |
 | 2026 여름 | 논문 스터디 | [결측·불균형 반도체 공정 데이터에서 핵심 공정 선정](lab/논문스터디/2026-여름_핵심공정선정) | Lee et al.(2019)의 EM·SMOTE·Modified MeanDiff 파이프라인을 SECOM으로 재현하고, 분할 전 SMOTE·선택에 의한 데이터 누수 확인 | Python, NumPy, scikit-learn |
 
-## 공모전 (`competitions/`)
+## 비교과 활동 (`extracurricular/`)
 
-_추가 예정_
+| 시기 | 구분 | 활동 | 프로젝트 | 한 줄 설명 | 사용 기술 |
+|---|---|---|---|---|---|
+| 2026 여름 | 공모전 | 물류데이터·AI 활용 및 분석 아이디어 공모전 | [트램 공사·아파트 입주 물류 리스크 조기경보 캘린더](extracurricular/2026-여름_물류데이터AI공모전_대전물류혼잡예측) | 트램 차선 통제(S)와 신규 입주 택배 물량(D)을 결합한 물류혼잡지수로 공구·분기별 위험 시점을 찾고 단계적 배송 대응 캘린더 제안 | Python, pandas, matplotlib |
+| 2025-2 | 동아리 | 멋쟁이사자처럼 | [Assemblock: 작업물 블록 기반 팀 빌딩](extracurricular/2025-2_멋쟁이사자처럼_Assemblock) | 작업물 '블록'을 보드에 모아 주인들에게 프로젝트를 제안하는 서비스의 백엔드와 HTTPS 배포 | Java, Spring Boot, Spring Security, JWT, MySQL, AWS, Docker |
+| 2025 여름 | 동아리 | 멋쟁이사자처럼 | [MediMate: 외국인 환자 AI 의료 통역](extracurricular/2025-여름_멋쟁이사자처럼_MediMate) | 사전문진 정리·번역, 처방전 이미지 해설, 실시간 통역 채팅을 제공하는 백엔드 | Java, Spring Boot, MySQL, OpenAI API |
+| 2025-1 | 동아리 | 멋쟁이사자처럼 | [Picar: 설문 기반 중고차 추천·딜러 매칭](extracurricular/2025-1_멋쟁이사자처럼_Picar) | 라이프스타일 설문을 실제 매물 목록 안에서 AI로 추천하고 보유 딜러와 연결하는 서비스의 백엔드 | Java, Spring Boot, JPA, MySQL, OpenAI API |
