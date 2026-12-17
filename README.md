@@ -15,7 +15,9 @@
 
 ## 연구실 (`lab/`)
 
-_추가 예정_
+| 시기 | 구분 | 주제 | 한 줄 설명 | 사용 기술 |
+|---|---|---|---|---|
+| 2026 여름 | 논문 스터디 | [결측·불균형 반도체 공정 데이터에서 핵심 공정 선정](lab/2026-여름_논문스터디) | Lee et al.(2019)의 EM·SMOTE·Modified MeanDiff 파이프라인을 SECOM으로 재현하고, 분할 전 SMOTE·선택에 의한 데이터 누수 확인 | Python, NumPy, scikit-learn |
 
 ## 공모전 (`competitions/`)
 
