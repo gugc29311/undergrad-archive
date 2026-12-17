@@ -114,7 +114,7 @@ ZIP별 평균 총 가격(세로)과 평균 평당 가격(가로)을 중앙값 �
 
 ```
 data/
-└── san_francisco_redfin.csv              Redfin 매물 데이터 (350건)
+└── README.md                             Redfin 매물 데이터(350건) 받는 방법
 notebooks/
 ├── 01_multiple_regression_location.ipynb  다중 회귀 + 지역별 총 가격·평당 가격 비교
 ├── 02_year_built.ipynb                    건축 연도와 가격 (분포, U자형, 변동성)
@@ -128,6 +128,8 @@ images/                                    README용 대표 그래프 (노트북
 ```
 
 ## 실행
+
+데이터는 재배포 제한으로 레포에 없다. [data/README.md](data/README.md)대로 받아 `data/`에 두고 실행한다.
 
 ```bash
 pip install -r requirements.txt

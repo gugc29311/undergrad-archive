@@ -27,3 +27,6 @@ desktop.ini
 
 # 실험 중간 저장 (재시작용)
 .cache/
+
+# 재배포가 제한된 데이터 (data/README.md 참고)
+coursework/2025-2_데이터사이언스의기초_팀프로젝트/data/san_francisco_redfin.csv
