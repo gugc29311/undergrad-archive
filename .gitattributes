@@ -1,0 +1,2 @@
+# 언어 통계에서 노트북 제외 (그래프 출력 때문에 비율이 부풀려짐)
+*.ipynb linguist-detectable=false
