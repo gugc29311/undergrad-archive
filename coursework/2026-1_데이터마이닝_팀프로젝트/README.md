@@ -122,10 +122,6 @@ CNN 대신 사람이 이해할 수 있는 **hand-craft 피처**와 트리 기반
   - **Scratch ← LCI (0.315), hough_peak_score (0.183):** 새로 설계한 선형성 피처가 Scratch에서만 강하게 작동한다. 이송 장비의 기계적 긁힘을 뒷받침한다.
   - **Random ← largest_cluster_ratio (0.233), num_clusters (0.112):** 큰 덩어리 없이 잘게 흩어진 구조
 
-## 4. 한계와 개선 방향
-- **곡선 Scratch:** 허프 변환은 직선용이라 S자나 원호 모양 Scratch는 놓칠 수 있다. Generalized Hough나 RANSAC으로 보완할 수 있다.
-- **SMOTE의 공간 왜곡:** 피처 공간에서 만든 합성 샘플은 실제 웨이퍼맵으로 되돌리면 물리적으로 불가능한 모양일 수 있다. GAN/VAE로 이미지 수준에서 증식하는 방법이 대안이다.
-
 ## 폴더 구성
 
 ```
@@ -136,7 +132,7 @@ code/
 data/
 └── README.md          LSWMD.pkl을 여기에 두면 됨 (약 2GB라 레포에는 없음)
 notes/
-└── 분석메모.md         피처 설계 근거, 대조군 해석, 노이즈 필터 근거, 한계
+└── 분석메모.md         피처 설계 근거, 대조군 해석, 노이즈 필터 근거
 results/report_figures/ 실행 결과 그림
 ```
 
